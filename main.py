@@ -10,8 +10,12 @@ def main():
     (np, nf) = pygame.init()
     print(f"numpass: {np}, numfail: {nf}")
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     clock = pygame.time.Clock()
 
     dt = 0
@@ -23,8 +27,9 @@ def main():
 
         screen.fill(pygame.Color(0, 0, 0))
 
-        player.draw(screen)
-        player.update(dt)
+        updatable.update(dt)
+        for d in drawable:
+            d.draw(screen)
 
         pygame.display.flip()
 
